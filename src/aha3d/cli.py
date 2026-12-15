@@ -10,6 +10,7 @@ import subprocess
 import sys
 
 from . import oss_config as cfg
+from . import plan
 from . import runtime as rt_helpers
 
 IMAGE_SUFFIXES = frozenset({'.png', '.jpg', '.jpeg', '.webp', '.bmp', '.tif', '.tiff'})
@@ -362,6 +363,8 @@ def _cmd_run(args, root: Path) -> int:
     )
 
     geom_compiled = pipeline_cfg.get('geometry', {})
+    if args.floor_plan:
+        plan.attach_reference(geom_compiled, args.floor_plan)
     if stage in ('geometry', 'all') and geom_compiled.get('coverage_mode') == 'parallel':
         print(f'[WARN] {cfg.parallel_mode_warning(geom_compiled.get("model"))}', file=sys.stderr)
 
@@ -441,6 +444,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_init.add_argument('--scaffold-run', default=None, help='Also write a starter run config JSON to this path')
     p_init.add_argument('--force', action='store_true', help='Overwrite existing config files')
 
+    plan.add_parser(subs)
+
     # check-config
     p_check = subs.add_parser('check-config', help='Validate run and runtime configs and verify executables/paths')
     p_check.add_argument('--config', type=Path, default=None, help='Path to run.json')
@@ -470,6 +475,7 @@ def build_parser() -> argparse.ArgumentParser:
                        help="GPUs of this run: one index (e.g. 2), a comma list (1,3) or 'cpu'; default the runtime "
                             "profile's gpus, else its single gpu. Without a usable GPU the run uses the CPU.")
     p_run.add_argument('--stage', choices=('geometry', 'appearance', 'all'), default=None, help='Override pipeline stage')
+    p_run.add_argument('--floor-plan', type=Path, help='Use reviewed plan JSON as a geometry reference in the standard run')
     p_run.add_argument('--model', default=None, help='Override model ID for geometry/appearance')
 
     def parse_appearance_mode(value: str) -> str:
@@ -514,6 +520,7 @@ def main(argv=None) -> int:
     root = args.root.resolve()
     handlers = {
         'init': _cmd_init,
+        'plan': plan.run,
         'check-config': _cmd_check_config,
         'prep': _cmd_prep,
         'run': _cmd_run,

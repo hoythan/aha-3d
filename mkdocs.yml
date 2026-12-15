@@ -54,6 +54,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - Floor Plan Preview: PLAN.md
   - Setup & Installation: SETUP.md
   - Configuration & CLI: CONFIG.md
   - Pipeline Architecture: PIPELINE.md

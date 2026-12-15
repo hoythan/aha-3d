@@ -1,0 +1,22 @@
+{
+  "units": "m",
+  "height": 2.8,
+  "rooms": [
+    {"name": "Living room", "outline": [[0, 0], [4, 0], [4, 4], [0, 4]], "finish": "stone"},
+    {"name": "Bedroom", "outline": [[4, 0], [7, 0], [7, 4], [4, 4]], "finish": "wood"}
+  ],
+  "walls": [
+    {"start": [0, 0], "end": [7, 0], "thickness": 0.2, "openings": [
+      {"kind": "window", "offset": 0.8, "width": 2.4, "sill": 0.8, "height": 1.4},
+      {"kind": "window", "offset": 4.8, "width": 1.4, "sill": 0.8, "height": 1.4}
+    ]},
+    {"start": [0, 0], "end": [0, 4], "thickness": 0.2, "openings": []},
+    {"start": [7, 0], "end": [7, 4], "thickness": 0.2, "openings": []},
+    {"start": [0, 4], "end": [7, 4], "thickness": 0.2, "openings": [
+      {"kind": "door", "offset": 0.4, "width": 1, "sill": 0, "height": 2.1}
+    ]},
+    {"start": [4, 0], "end": [4, 4], "thickness": 0.12, "openings": [
+      {"kind": "door", "offset": 2.6, "width": 0.9, "sill": 0, "height": 2.1}
+    ]}
+  ]
+}

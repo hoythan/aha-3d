@@ -9,6 +9,24 @@
 
 Turn an ordinary room video or set of photos into an **editable 3D Blender scene** — complete with refined furniture geometry, photo-textured materials, fitted lighting, and an optional standalone interactive web viewer.
 
+## Optional floor plan preview in this fork
+
+Try a dimensioned floor plan, room photos or a short walkthrough before running the full reconstruction.
+The new `aha3d plan` command uses Codex to draft room outlines, walls and openings. It builds an editable
+JSON plan and a GLB with Python 3.11+ on CPU. Review measurements before relying on them.
+
+```bash
+# Offline example from the checkout. No model, GPU, Blender or extra Python packages.
+PYTHONPATH=src python3 -m aha3d plan --plan configs/plan.example.json --out runs/example-plan
+
+# Replace the example input with an image. This sends the image to Codex.
+PYTHONPATH=src python3 -m aha3d plan --image data/plan.jpg --out runs/draft
+```
+
+[Plan guide](docs/PLAN.md) covers the existing RoomKit browser viewer, video input, offline edits and
+`aha3d run --floor-plan` for the original calibrated workflow. The original commands keep their defaults
+and dependencies. The requirements below apply to that full workflow.
+
 ## News
 
 - **2026-12** — Adapted **AHA-3D** for **GPT-Astra 6.3** (`gpt-6.3-astra`), adding the **`agent_direct` appearance mode** with selective photometric fitting, curved/polyline wall shell support, parallel preparation and runtime speedups, per-stage reasoning-effort controls, and a ready-to-use all-6.3 preset in [`configs/run.gpt-6.3-astra.example.json`](configs/run.gpt-6.3-astra.example.json).

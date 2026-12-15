@@ -494,6 +494,8 @@ def prepare(stage, plan, measurements, clouds, evidence):
         + '\nDRAFT QUERY: ' + json_command(context_path, '/draft_layout', python=python, values=True)
         + '\nREFERENCE QUERY: ' + json_command(context_path, '/measurements', python=python, values=True)
         + '\nEXACT CAMERA QUERY: ' + json_command(context_path, '/anchor_cameras', ['slot', 'K', 'c2w'], python=python))
+    if reference := stage.config.get('floor_plan_reference'):
+        prompt += '\n' + reference
 
     def validate(value):
         resolve(value, evidence, clouds)
